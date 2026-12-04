@@ -1,0 +1,39 @@
+{
+  "name": "mtx-szamla",
+  "displayName": "MTX Számla",
+  "version": "1.0.0",
+  "description": "Issue, correct, look up and email Hungarian NAV-reported invoices through the MTX Számla MCP server. Issuing and emailing always need your explicit confirmation.",
+  "author": {
+    "name": "MATRIX CBS Kft.",
+    "url": "https://mtxszamla.hu"
+  },
+  "homepage": "https://mtxszamla.hu",
+  "repository": "https://github.com/MATRIX-CBS-Kft/mtxszamla-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "invoicing",
+    "invoice",
+    "billing",
+    "accounting",
+    "VAT",
+    "Hungary",
+    "NAV",
+    "számla",
+    "számlázás",
+    "MCP"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://mtxszamla.hu",
+  "supportUrl": "https://mtxszamla.hu/impresszum",
+  "privacyPolicyUrl": "https://mtxszamla.hu/adatkezeles",
+  "termsOfServiceUrl": "https://mtxszamla.hu/aszf",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "MTX Számla MCP key",
+      "description": "The MCP key from MTX Számla: System → API connections → MCP tab → Create MCP key. For the first try enter a TEST key. In live mode, turning on the \"Client test mode (draft invoices only)\" setting of the key is recommended. The key stays in Claude Code's secure credential store and never goes into the repository or the conversation. / Az MCP-kulcs az MTX Számlából: Rendszer → API-kapcsolatok → MCP fül → MCP-kulcs létrehozása. Az első kipróbáláshoz TESZT kulcsot adjon meg. Éles módban a kulcs „Kliens-tesztmód (számla csak piszkozat)” beállításának bekapcsolása ajánlott. A kulcs a Claude Code biztonságos tárolójában marad, a repóba és a beszélgetésbe nem kerül.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

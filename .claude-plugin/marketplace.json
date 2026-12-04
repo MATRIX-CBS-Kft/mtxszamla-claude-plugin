@@ -1,0 +1,15 @@
+{
+  "name": "mtxszamla",
+  "description": "MTX Számla plugins for Claude Code: issue, look up and email Hungarian NAV-reported invoices. / Az MTX Számla bővítményei a Claude Code-hoz: NAV-adatszolgáltatással járó magyar számlák kiállítása, lekérdezése és küldése.",
+  "owner": {
+    "name": "MATRIX CBS Kft.",
+    "url": "https://mtxszamla.hu"
+  },
+  "plugins": [
+    {
+      "name": "mtx-szamla",
+      "source": "./plugins/mtx-szamla",
+      "description": "Issue, correct, look up and email Hungarian NAV-reported invoices through the MTX Számla MCP server."
+    }
+  ]
+}

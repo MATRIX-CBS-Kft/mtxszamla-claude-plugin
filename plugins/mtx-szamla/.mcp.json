@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mtxszamla": {
+      "type": "http",
+      "url": "https://mtxszamla.hu/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
+}
