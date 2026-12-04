@@ -1,42 +1,48 @@
-# MTX Számla – Claude Code bővítmény
+# MTX Számla – Claude Code-bővítmény
 
-Az [MTX Számla](https://mtxszamla.hu) magyar online számlázó szolgáltatás bővítménye a Claude Code-hoz. A bővítménnyel a Claude Code az MTX Számla MCP-szerverén (`https://mtxszamla.hu/mcp`) keresztül egy cég számlázásán dolgozhat: partnert és terméket keres, új partnert vesz fel, számla-, helyesbítő és sztornó piszkozatot készít, piszkozatot módosít, számlákat kér le és listáz, megnézi a más programban kiállított, a NAV-ból letöltött számlákat, majd előnézet és az Ön jóváhagyása után kiállítja, illetve e-mailben elküldi a számlát. A kiállított számla automatikus NAV-adatszolgáltatással jár.
+Az [MTX Számla](https://mtxszamla.hu) magyar online számlázó szolgáltatás bővítménye a Claude Code-hoz. A bővítmény az MTX Számla MCP-szerverén (`https://mtxszamla.hu/mcp`) keresztül egy cég számlázásához biztosít hozzáférést.
+
+A Claude Code lekérheti a cég számlázási beállításait, partnereket és termékeket kereshet, új partnert vehet fel, valamint számlapiszkozatokat készíthet és módosíthat, beleértve a helyesbítő és a sztornószámlák piszkozatait is. Lekérheti és listázhatja a számlákat, éles kapcsolattal pedig a más programban kiállított, NAV-ból letöltött kimenő számlákat is.
+
+A számla kiállításához és e-mailes küldéséhez külön-külön előnézet és kifejezett jóváhagyás szükséges. A kiállításkor a számla sorszámot kap, és a rendszer sorba állítja az automatikus NAV-adatszolgáltatást, a demó cég kivételével.
 
 English version: [README.en.md](README.en.md)
 
 ## Telepítés
 
-A Claude Code-ban:
+A Claude Code-ban futtassa a következő parancsokat:
 
 ```
 /plugin marketplace add MATRIX-CBS-Kft/mtxszamla-claude-plugin
 /plugin install mtx-szamla@mtxszamla
 ```
 
-Vagy a parancssorból:
+Vagy a parancssorban:
 
 ```
 claude plugin marketplace add MATRIX-CBS-Kft/mtxszamla-claude-plugin
 claude plugin install mtx-szamla@mtxszamla
 ```
 
-Telepítés után a Claude Code bekéri az **MTX Számla MCP-kulcsot**.
+A bővítmény bekapcsolásakor a Claude Code bekéri az **MTX Számla MCP-kulcsát**.
 
-## Az MCP-kulcs beszerzése
+## Az MCP-kulcs létrehozása
 
-1. Az MTX Számlában a cég adminisztrátora kapcsolja be az MCP-hozzáférést: **Rendszer → API-kapcsolatok → MCP fül**, az **MCP-hozzáférés ennél a cégnél** kapcsoló (alapértelmezés: kikapcsolva).
-2. Ugyanezen a fülön kattintson az **MCP-kulcs létrehozása** gombra. A kulcs **egyszer** jelenik meg, ezért azonnal adja meg a Claude Code kérésére.
+1. A cég adminisztrátora az MTX Számlában nyissa meg a **Rendszer → API-kapcsolatok** menüpont **MCP** fülét, és kapcsolja be az **MCP-hozzáférés ennél a cégnél** beállítást. Alapértelmezés szerint ki van kapcsolva.
+2. Ugyanezen a fülön kattintson az **MCP-kulcs létrehozása** gombra. A kulcs csak egyszer jelenik meg: a Claude Code erre szolgáló kulcsbekérő mezőjében adja meg.
 
-## Fontos: először TESZT kulccsal próbálja ki
+## Fontos: először TESZT-kulccsal próbálja ki
 
-- **Az első kipróbáláshoz TESZT kulcsot adjon meg.** TESZT módban a számlák csak a NAV tesztrendszerébe kerülnek, és számlaküldő e-mail nem megy ki. A kulcs alapértelmezett módja az MCP-kulcs létrehozásakor TESZT.
-- **Éles módban ajánlott a „Kliens-tesztmód (számla csak piszkozat)” beállítás bekapcsolása** a kulcson (Rendszer → API-kapcsolatok): ilyenkor a számla kizárólag piszkozatként készülhet el, sorszám, NAV-beküldés és számlaküldés nélkül. A tesztelés végén kikapcsolva ugyanez a kulcs élesben számláz.
-- **A kulcs a Claude Code biztonságos hitelesítőadat-tárolójában marad.** Nem kerül a repóba, és nem kerül a beszélgetésbe sem: a bővítmény a kulcsot csak a kérés `Authorization` fejlécében küldi el.
-- **A kiállítás és az e-mail-küldés mindig kifejezett jóváhagyást kér.** A kiállított számla sorszámot kap, és elindul a NAV-adatszolgáltatás; ez nem vonható vissza, javítani csak helyesbítő számlával vagy sztornóval lehet.
+- **Az első próbához TESZT-kulcsot adjon meg.** Az új MCP-kulcs alapértelmezés szerint TESZT üzemmódú. A tesztszámlákról csak a NAV tesztrendszere kap adatszolgáltatást (a demó cég számláiról egyáltalán nincs adatszolgáltatás), és a rendszer nem küld számlát e-mailben.
+- **Éles kulcsnál javasoljuk a „Kliens-tesztmód (számla csak piszkozat)” beállítás bekapcsolását** a Rendszer → API-kapcsolatok menüpontban. Így a számlák csak piszkozatként készülhetnek el, sorszám, NAV-adatszolgáltatás és e-mailes küldés nélkül. A beállítás kikapcsolása után az éles kulccsal ismét kiállíthatók számlák, ha a kapcsolat jogosultságai ezt lehetővé teszik.
+- **A kulcs a Claude Code biztonságos hitelesítőadat-tárolójában marad.** Nem kerül a bővítmény fájljaiba, a kódtárba vagy a beszélgetésbe. A bővítmény a kulcsot kizárólag az MCP-kérés `Authorization` fejlécében továbbítja.
+- **A kiállításhoz és az e-mailes küldéshez külön-külön kifejezett jóváhagyás szükséges.** A számla kiállítása visszafordíthatatlan: a számla sorszámot kap, és a rendszer sorba állítja a NAV-adatszolgáltatást, a demó cég kivételével. Kiállított számla csak helyesbítő számlával vagy sztornószámlával javítható.
 
 ## Használat
 
-A bővítmény tartalmaz egy skillt is, amely előírja a biztonságos menetet (cégadatok lekérése, üzemmód ellenőrzése, partner, piszkozat, előnézet, jóváhagyás, kiállítás). Kérheti a nevével is: `/mtx-szamla:mtx-invoicing`, vagy egyszerűen kérje a Claude-tól, hogy állítson ki számlát az MTX Számlával.
+A bővítmény számlázási útmutatót (skillt) is tartalmaz. Ez a cégadatok lekérdezésétől és az üzemmód ellenőrzésétől a partner keresésén, a piszkozat készítésén és az előnézeten át a jóváhagyásig és a kiállításig vezeti a Claude-ot.
+
+Az útmutató a `/mtx-szamla:mtx-invoicing` paranccsal is elindítható, vagy egyszerűen kérje meg a Claude-ot, hogy állítson ki számlát az MTX Számlával.
 
 ## Jogi tájékoztatók
 
@@ -44,4 +50,4 @@ A bővítmény tartalmaz egy skillt is, amely előírja a biztonságos menetet (
 - [Adatkezelési tájékoztató](https://mtxszamla.hu/adatkezeles)
 - [Impresszum és elérhetőség](https://mtxszamla.hu/impresszum)
 
-Kiadó: MATRIX CBS Kft. · [mtxszamla.hu](https://mtxszamla.hu)
+Kiadó: MATRIX CBS Kft. · [mtxszamla.hu](https://mtxszamla.hu) · Licenc: MIT

@@ -2,7 +2,7 @@
   "name": "mtx-szamla",
   "displayName": "MTX Számla",
   "version": "1.0.0",
-  "description": "Issue, correct, look up and email Hungarian NAV-reported invoices through the MTX Számla MCP server. Issuing and emailing always need your explicit confirmation.",
+  "description": "Create invoice drafts, issue, correct, cancel, retrieve, and email Hungarian invoices through the MTX Számla MCP server. Issuing an invoice and emailing it each require explicit confirmation.",
   "author": {
     "name": "MATRIX CBS Kft.",
     "url": "https://mtxszamla.hu"
@@ -30,8 +30,8 @@
   "userConfig": {
     "api_key": {
       "type": "string",
-      "title": "MTX Számla MCP key",
-      "description": "The MCP key from MTX Számla: System → API connections → MCP tab → Create MCP key. For the first try enter a TEST key. In live mode, turning on the \"Client test mode (draft invoices only)\" setting of the key is recommended. The key stays in Claude Code's secure credential store and never goes into the repository or the conversation. / Az MCP-kulcs az MTX Számlából: Rendszer → API-kapcsolatok → MCP fül → MCP-kulcs létrehozása. Az első kipróbáláshoz TESZT kulcsot adjon meg. Éles módban a kulcs „Kliens-tesztmód (számla csak piszkozat)” beállításának bekapcsolása ajánlott. A kulcs a Claude Code biztonságos tárolójában marad, a repóba és a beszélgetésbe nem kerül.",
+      "title": "MTX Számla MCP key / MTX Számla MCP-kulcs",
+      "description": "Create the key in MTX Számla: System → API connections → MCP tab → Create MCP key. Use a TEST key for your first trial. For a live key, we recommend enabling “Client test mode (draft invoices only)”. Claude Code keeps the key in its secure credential store; it is not saved in the plugin files or repository, or included in the conversation. / Hozza létre a kulcsot az MTX Számlában: Rendszer → API-kapcsolatok → MCP fül → „MCP-kulcs létrehozása”. Az első próbához TESZT-kulcsot adjon meg. Éles kulcsnál javasoljuk a „Kliens-tesztmód (számla csak piszkozat)” beállítás bekapcsolását. A kulcs a Claude Code biztonságos hitelesítőadat-tárolójában marad; nem kerül a bővítmény fájljaiba, a kódtárba vagy a beszélgetésbe.",
       "required": true,
       "sensitive": true
     }
