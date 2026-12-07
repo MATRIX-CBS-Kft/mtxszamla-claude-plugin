@@ -36,7 +36,7 @@ A bővítmény bekapcsolásakor a Claude Code bekéri az **MTX Számla MCP-kulcs
 - **Az első próbához TESZT-kulcsot adjon meg.** Az új MCP-kulcs alapértelmezés szerint TESZT üzemmódú. A tesztszámlákról csak a NAV tesztrendszere kap adatszolgáltatást (a demó cég számláiról egyáltalán nincs adatszolgáltatás), és a rendszer nem küld számlát e-mailben.
 - **Éles kulcsnál javasoljuk a „Kliens-tesztmód (számla csak piszkozat)” beállítás bekapcsolását** a Rendszer → API-kapcsolatok menüpontban. Így a számlák csak piszkozatként készülhetnek el, sorszám, NAV-adatszolgáltatás és e-mailes küldés nélkül. A beállítás kikapcsolása után az éles kulccsal ismét kiállíthatók számlák, ha a kapcsolat jogosultságai ezt lehetővé teszik.
 - **A kulcs a Claude Code biztonságos hitelesítőadat-tárolójában marad.** Nem kerül a bővítmény fájljaiba, a kódtárba vagy a beszélgetésbe. A bővítmény a kulcsot kizárólag az MCP-kérés `Authorization` fejlécében továbbítja.
-- **A kiállításhoz és az e-mailes küldéshez külön-külön kifejezett jóváhagyás szükséges.** A számla kiállítása visszafordíthatatlan: a számla sorszámot kap, és a rendszer sorba állítja a NAV-adatszolgáltatást, a demó cég kivételével. Kiállított számla csak helyesbítő számlával vagy sztornószámlával javítható.
+- **A kiállításhoz és az e-mailes küldéshez külön-külön kifejezett jóváhagyás szükséges.** Éles kapcsolaton alapértelmezés szerint a kiállításhoz és a küldéshez a cég adminisztrátorának jóváhagyása is szükséges az MTX Számlában. A számla kiállítása visszafordíthatatlan: a számla sorszámot kap, és a rendszer sorba állítja a NAV-adatszolgáltatást, a demó cég kivételével. Kiállított számla csak helyesbítő számlával vagy sztornószámlával javítható.
 
 ## Használat
 

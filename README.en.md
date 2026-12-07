@@ -36,7 +36,7 @@ When the plugin is enabled, Claude Code asks for your **MTX Számla MCP key**.
 - **Use a TEST key for your first trial.** A new MCP key defaults to TEST mode. Test invoices are reported only to the NAV test system (the demo company's invoices are not reported at all), and no invoice emails are sent.
 - **For a live key, we recommend enabling “Client test mode (draft invoices only)”** under System → API connections. Invoices can then be prepared as drafts only, without invoice numbers, NAV reporting, or invoice emails. Disabling the setting allows the live key to issue invoices again, provided the connection has permission to do so.
 - **Claude Code keeps the key in its secure credential store.** The key is not saved in the plugin files or repository, or included in the conversation. The plugin sends it only in the `Authorization` header of the MCP request.
-- **Issuing an invoice and emailing it each require explicit confirmation.** Issuance is irreversible: the invoice receives its number, and NAV reporting is queued, except for the demo company. An issued invoice can only be corrected with a corrective invoice (helyesbítő számla) or a cancellation invoice (sztornó).
+- **Issuing an invoice and emailing it each require explicit confirmation.** By default, live connections also require the company administrator’s approval in MTX Számla to issue or email invoices. Issuance is irreversible: the invoice receives its number, and NAV reporting is queued, except for the demo company. An issued invoice can only be corrected with a corrective invoice (helyesbítő számla) or a cancellation invoice (sztornó).
 
 ## Usage
 

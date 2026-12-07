@@ -1,7 +1,7 @@
 {
   "name": "mtx-szamla",
   "displayName": "MTX Számla",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Create invoice drafts, issue, correct, cancel, retrieve, and email Hungarian invoices through the MTX Számla MCP server. Issuing an invoice and emailing it each require explicit confirmation.",
   "author": {
     "name": "MATRIX CBS Kft.",
