@@ -44,6 +44,21 @@ A bővítmény számlázási útmutatót (skillt) is tartalmaz. Ez a cégadatok 
 
 Az útmutató a `/mtx-szamla:mtx-invoicing` paranccsal is elindítható, vagy egyszerűen kérje meg a Claude-ot, hogy állítson ki számlát az MTX Számlával.
 
+## Biztonság
+
+A biztonsági fékeket az MTX Számla szervere érvényesíti, a Claude nem kerülheti meg őket:
+
+- A bővítmény előnézetet ad a kiállítás és az e-mailes küldés előtt. Mindkét
+  művelethez külön megerősítés szükséges.
+- Éles kapcsolaton alapértelmezés szerint a cég adminisztrátorának is jóvá kell
+  hagynia a számla kiállítását és e-mailes küldését az MTX Számlában, jelszavas vagy hardverkulcsos megerősítéssel.
+- A kiállítást korlátok, összeghatár, automatikus felfüggesztés és vészfék védi; a levél csak
+  a partner rögzített címére mehet.
+- A kapcsolat az MTX Számla *API-kapcsolatok* oldalán bármikor felfüggeszthető vagy
+  visszavonható; minden hívás szerepel a Kérés-naplóban.
+
+Részletek: [MCP-integráció, 12. Biztonság](https://github.com/MATRIX-CBS-Kft/mtxszamla-docs/blob/main/mcp/mcp-integracio.md).
+
 ## Jogi tájékoztatók
 
 - [Általános szerződési feltételek](https://mtxszamla.hu/aszf)

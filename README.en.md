@@ -44,6 +44,21 @@ The plugin includes an invoicing guide (skill). It guides Claude through retriev
 
 Invoke the skill with `/mtx-szamla:mtx-invoicing`, or simply ask Claude to issue an invoice with MTX Számla.
 
+## Security
+
+The security brakes are enforced by the MTX Számla server, so Claude cannot bypass them:
+
+- The plugin shows a preview before issuing or emailing an invoice. Both actions
+  require a separate confirmation.
+- By default, live connections also require a company administrator to approve
+  issuing and emailing invoices in MTX Számla, confirming with a password or a hardware key.
+- Issuance is protected by limits, an amount range, automatic suspension and an emergency
+  brake; invoices can only be emailed to the partner's stored address.
+- The connection can be suspended or revoked at any time on the *API connections* page of MTX
+  Számla; every call is recorded in the Request log.
+
+Details: [MCP integration, 12. Security](https://github.com/MATRIX-CBS-Kft/mtxszamla-docs/blob/main/mcp/mcp-integration.en.md).
+
 ## Legal information
 
 - [Terms of service (ÁSZF)](https://mtxszamla.hu/aszf)
